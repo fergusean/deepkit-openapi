@@ -4,14 +4,14 @@ import { http, HttpBody, HttpError } from "@deepkit/http";
 import { FrameworkModule } from "@deepkit/framework";
 import { JSONTransport, Logger } from "@deepkit/logger";
 import { App } from "@deepkit/app";
-import { OpenAPIModule, Name } from "deepkit-openapi";
+import { OpenAPIModule, Name, Default, Deprecated } from "deepkit-openapi";
 import { Email, MaxLength, metaAnnotation, typeOf, validationAnnotation } from "@deepkit/type";
 import { MainController } from "./src/controller/main.http";
 
 type User = {
   id: number;
   name: string;
-  email: string & Email;
+  email: string & Email & Default<'bob'> & Deprecated;
   password: string;
 };
 
@@ -74,6 +74,7 @@ new App({
       publicDir: "public",
       httpLog: true,
       migrateOnStartup: true,
+      port: 8081
     }),
   ],
 })
