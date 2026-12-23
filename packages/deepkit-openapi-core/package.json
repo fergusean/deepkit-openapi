@@ -19,7 +19,7 @@
     "@deepkit/logger": "^1.0.2",
     "@deepkit/type": "^1.0.2",
     "@types/jest": "^29.5.14",
-    "@types/lodash.clonedeepwith": "4.5.9",
+    "@types/lodash": "^4.17.23",
     "jest": "^29.7.0",
     "ts-jest": "^29.2.6",
     "yaml": "2.7.0"
@@ -31,7 +31,7 @@
   },
   "dependencies": {
     "camelcase": "6.3.0",
-    "lodash.clonedeepwith": "4.5.0"
+    "lodash": "^4.17.21"
   },
   "keywords": [],
   "author": "",

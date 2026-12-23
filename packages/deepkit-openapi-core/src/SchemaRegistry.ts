@@ -13,6 +13,7 @@ import {
   TypeUnion,
 } from "@deepkit/type";
 import camelcase from "camelcase";
+import { isEqual } from "lodash";
 import { DeepKitOpenApiSchemaNameConflict } from "./errors";
 import { Schema } from "./types";
 
@@ -105,7 +106,14 @@ export class SchemaRegistry {
     const currentEntry = this.store.get(name);
 
     if (currentEntry && !isSameType(type, currentEntry?.type)) {
-      throw new DeepKitOpenApiSchemaNameConflict(type, currentEntry.type, name);
+      // Types may differ in metadata (e.g. parent route context) while producing
+      // identical schemas, such as HttpBody<T> used across multiple routes.
+      // Only throw if the generated schemas actually differ.
+      const normalizedNew = { ...schema, nullable: undefined, __registryKey: undefined };
+      const normalizedExisting = { ...currentEntry.schema, __registryKey: undefined };
+      if (!isEqual(normalizedNew, normalizedExisting)) {
+        throw new DeepKitOpenApiSchemaNameConflict(type, currentEntry.type, name);
+      }
     }
 
     this.store.set(name, {

@@ -19,7 +19,7 @@ import {
   Responses,
   RequestMediaTypeName,
 } from "./types";
-import cloneDeepWith from "lodash.clonedeepwith";
+import { cloneDeepWith } from "lodash";
 import { resolveOpenApiPath } from "./utils";
 import { resolveTypeSchema } from "./TypeSchemaResolver";
 import { ReflectionKind } from "@deepkit/type";
